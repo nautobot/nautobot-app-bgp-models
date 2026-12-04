@@ -959,12 +959,12 @@ class PeeringAPITestCase(APIViewTestCases.APIViewTestCase):
             },
         ]
 
-        # Each Peering is created as Active, so the update must change the status for Nautobot to record a change.
+        # Each Peering is created as Active, so both updates set the status to Planned. A save that changes nothing does not create an ObjectChange.
         cls.update_data = {
             "status": status_planned.pk,
         }
         cls.bulk_update_data = {
-            "status": status_active.pk,
+            "status": status_planned.pk,
         }
 
 
