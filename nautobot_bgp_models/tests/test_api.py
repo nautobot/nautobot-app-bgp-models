@@ -897,6 +897,8 @@ class PeeringAPITestCase(APIViewTestCases.APIViewTestCase):
     def setUpTestData(cls):
         status_active = Status.objects.get(name__iexact="active")
         status_active.content_types.add(ContentType.objects.get_for_model(models.Peering))
+        status_planned = Status.objects.get(name__iexact="planned")
+        status_planned.content_types.add(ContentType.objects.get_for_model(models.Peering))
 
         namespace = Namespace.objects.first()
         prefix_status = Status.objects.get_for_model(Prefix).first()
@@ -957,6 +959,10 @@ class PeeringAPITestCase(APIViewTestCases.APIViewTestCase):
             },
         ]
 
+        # Each Peering is created as Active, so the update must change the status for Nautobot to record a change.
+        cls.update_data = {
+            "status": status_planned.pk,
+        }
         cls.bulk_update_data = {
             "status": status_active.pk,
         }
