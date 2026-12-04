@@ -897,6 +897,8 @@ class PeeringAPITestCase(APIViewTestCases.APIViewTestCase):
     def setUpTestData(cls):
         status_active = Status.objects.get(name__iexact="active")
         status_active.content_types.add(ContentType.objects.get_for_model(models.Peering))
+        status_planned = Status.objects.get(name__iexact="planned")
+        status_planned.content_types.add(ContentType.objects.get_for_model(models.Peering))
 
         namespace = Namespace.objects.first()
         prefix_status = Status.objects.get_for_model(Prefix).first()
@@ -957,8 +959,12 @@ class PeeringAPITestCase(APIViewTestCases.APIViewTestCase):
             },
         ]
 
+        # Each Peering is created as Active, so both updates set the status to Planned. A save that changes nothing does not create an ObjectChange.
+        cls.update_data = {
+            "status": status_planned.pk,
+        }
         cls.bulk_update_data = {
-            "status": status_active.pk,
+            "status": status_planned.pk,
         }
 
 
