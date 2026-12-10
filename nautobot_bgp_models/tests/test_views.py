@@ -319,6 +319,8 @@ class PeeringTestCase(
         """One-time class data setup."""
         status_active = Status.objects.get(name__iexact="active")
         status_active.content_types.add(ContentType.objects.get_for_model(models.Peering))
+        status_planned = Status.objects.get(name__iexact="planned")
+        status_planned.content_types.add(ContentType.objects.get_for_model(models.Peering))
 
         # peeringrole_internal = models.PeeringRole.objects.create(name="Internal", slug="internal", color="000000")
         peeringrole_customer = Role.objects.create(name="Customer", color="ffffff")
@@ -405,8 +407,9 @@ class PeeringTestCase(
         asn_1 = models.AutonomousSystem.objects.create(asn=4294967290, status=status_active, provider=provider)
         asn_2 = models.AutonomousSystem.objects.create(asn=4294967291, status=status_active, provider=provider)
 
+        # Each Peering is created as Active, so the edit must change the status for Nautobot to record a change.
         cls.form_data = {
-            "status": status_active.pk,
+            "status": status_planned.pk,
             "role": peeringrole_customer.pk,
             "peerendpoint_a_autonomous_system": asn_1.pk,
             "peerendpoint_z_autonomous_system": asn_2.pk,
